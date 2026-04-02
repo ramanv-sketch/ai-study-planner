@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Launch AI Study Planner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { margin-top: 0; font-size: 48px; }
+        .step {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #fff;
+        }
+        .step h2 { margin-top: 0; font-size: 24px; }
+        code {
+            background: rgba(0,0,0,0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .btn {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 10px 5px;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .warning {
+            background: rgba(255,200,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #ffcc00;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 AI Study Planner</h1>
+        <p style="font-size: 20px;">Follow these steps to launch your study planner:</p>
+
+        <div class="step">
+            <h2>📁 Step 1: Navigate to Project Folder</h2>
+            <p>Open this location:</p>
+            <code>C:\Users\raman\OneDrive\Desktop\cpp\ai-study-planner</code>
+        </div>
+
+        <div class="step">
+            <h2>🚀 Step 2: Start the Server</h2>
+            <p><strong>Double-click this file:</strong></p>
+            <code>start-server.bat</code>
+            <p style="margin-top: 10px;">A command window will open. Wait for "Server running on port 5000"</p>
+        </div>
+
+        <div class="step">
+            <h2>🌐 Step 3: Open in Browser</h2>
+            <p>Click this link once the server is running:</p>
+            <a href="http://localhost:5000" class="btn" target="_blank">
+                🚀 Launch AI Study Planner
+            </a>
+            <p style="margin-top: 15px; font-size: 14px;">Or manually type: <code>http://localhost:5000</code></p>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Important:</strong> Keep the command window open while using the application. Closing it will stop the server.
+        </div>
+
+        <div class="step">
+            <h2>❓ If Server Won't Start</h2>
+            <p>Open Command Prompt and run these commands:</p>
+            <code>cd C:\Users\raman\OneDrive\Desktop\cpp\ai-study-planner\backend</code><br>
+            <code>npm install</code><br>
+            <code>node server.js</code>
+        </div>
+
+        <div class="step">
+            <h2>✅ What to Expect</h2>
+            <ul style="line-height: 1.8;">
+                <li>✨ Animated hero section</li>
+                <li>📝 Study plan creation form</li>
+                <li>📅 14-day personalized schedule</li>
+                <li>🎮 XP, levels, and badges</li>
+                <li>📊 Progress analytics</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Auto-check if server is running
+        setTimeout(() => {
+            fetch('http://localhost:5000/api/health')
+                .then(response => {
+                    if (response.ok) {
+                        const warning = document.createElement('div');
+                        warning.className = 'warning';
+                        warning.innerHTML = '<strong>✅ Server is running!</strong> Click the "Launch AI Study Planner" button above.';
+                        warning.style.background = 'rgba(0,255,100,0.3)';
+                        warning.style.borderLeftColor = '#00ff66';
+                        document.querySelector('.container').insertBefore(warning, document.querySelector('.container').children[2]);
+                    }
+                })
+                .catch(() => {
+                    console.log('Server not running yet. Please start it using start-server.bat');
+                });
+        }, 1000);
+    </script>
+</body>
+</html>

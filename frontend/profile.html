@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - AI Study Planner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .profile-page {
+      min-height: 100vh;
+      padding: var(--space-12) var(--space-6);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .profile-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: var(--space-6);
+      left: var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-5);
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateX(-5px);
+    }
+
+    .profile-header-card {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-10);
+      margin-bottom: var(--space-8);
+      box-shadow: var(--shadow-xl);
+      text-align: center;
+    }
+
+    .avatar-section {
+      margin-bottom: var(--space-6);
+    }
+
+    .avatar-large {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      margin: 0 auto var(--space-4);
+      border: 5px solid var(--white);
+      box-shadow: var(--shadow-lg);
+      animation: pulse 2s infinite;
+    }
+
+    .profile-name {
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: var(--space-2);
+    }
+
+    .profile-email {
+      color: var(--gray-600);
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-4);
+    }
+
+    .profile-level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-5);
+      background: var(--gradient-primary);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      font-weight: 600;
+    }
+
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+      margin-top: var(--space-8);
+    }
+
+    .profile-stat {
+      text-align: center;
+      padding: var(--space-4);
+      background: var(--gray-100);
+      border-radius: var(--radius-lg);
+    }
+
+    .profile-stat-value {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .profile-stat-label {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+      margin-top: var(--space-1);
+    }
+
+    .profile-section {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8);
+      margin-bottom: var(--space-8);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .section-title {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .settings-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: var(--dark);
+      font-size: var(--text-sm);
+    }
+
+    .form-input {
+      padding: var(--space-3) var(--space-4);
+      border: 2px solid var(--gray-300);
+      border-radius: var(--radius);
+      font-size: var(--text-base);
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-subtle);
+    }
+
+    .toggle-setting {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4);
+      background: var(--gray-100);
+      border-radius: var(--radius);
+    }
+
+    .toggle-label {
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 26px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--gray-400);
+      transition: var(--transition);
+      border-radius: 26px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: var(--transition);
+      border-radius: 50%;
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+      background-color: var(--primary);
+    }
+
+    .toggle-switch input:checked + .toggle-slider:before {
+      transform: translateX(24px);
+    }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      background: var(--gray-100);
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .activity-item:hover {
+      background: var(--gray-200);
+    }
+
+    .activity-icon {
+      font-size: var(--text-2xl);
+    }
+
+    .activity-content {
+      flex: 1;
+    }
+
+    .activity-title {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .activity-time {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+
+    .activity-xp {
+      padding: var(--space-1) var(--space-3);
+      background: var(--gradient-primary);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: var(--space-4);
+      background: var(--gradient-primary);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-size: var(--text-base);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .save-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (max-width: 768px) {
+      .profile-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#/" class="back-btn">
+    <span>←</span>
+    <span>Back to App</span>
+  </a>
+
+  <div class="profile-page">
+    <div class="profile-container">
+      <div class="profile-header-card">
+        <div class="avatar-section">
+          <div class="avatar-large" id="avatarLarge">👤</div>
+        </div>
+        <h1 class="profile-name" id="profileName">Loading...</h1>
+        <p class="profile-email" id="profileEmail"></p>
+        <div class="profile-level-badge" id="levelBadge">
+          <span>🎓</span>
+          <span>Level 1 - Novice</span>
+        </div>
+
+        <div class="profile-stats-grid">
+          <div class="profile-stat">
+            <div class="profile-stat-value" id="totalXP">0</div>
+            <div class="profile-stat-label">Total XP</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-value" id="totalSessions">0</div>
+            <div class="profile-stat-label">Sessions</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-value" id="totalHours">0</div>
+            <div class="profile-stat-label">Hours</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-value" id="currentStreak">0</div>
+            <div class="profile-stat-label">Day Streak</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <h2 class="section-title">
+          <span>⚙️</span>
+          Settings
+        </h2>
+        <form class="settings-form" id="settingsForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Display Name</label>
+              <input type="text" class="form-input" id="displayName" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" id="email" placeholder="your@email.com">
+            </div>
+          </div>
+
+          <div class="toggle-setting">
+            <span class="toggle-label">🔔 Enable Notifications</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="notificationsToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-setting">
+            <span class="toggle-label">🔊 Enable Sound Effects</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="soundToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <button type="submit" class="save-btn">💾 Save Settings</button>
+        </form>
+      </div>
+
+      <div class="profile-section">
+        <h2 class="section-title">
+          <span>📜</span>
+          Recent Activity
+        </h2>
+        <div class="activity-list" id="activityList">
+          <div class="empty-state" style="padding: var(--space-8);">
+            <p style="color: var(--gray-600);">No recent activity. Start studying to see your progress!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+    let userId = localStorage.getItem('asp_userId');
+
+    if (!userId) {
+      userId = `user_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      localStorage.setItem('asp_userId', userId);
+    }
+
+    const LEVELS = [
+      { level: 1, title: 'Novice', icon: '🌱' },
+      { level: 2, title: 'Beginner', icon: '📖' },
+      { level: 3, title: 'Apprentice', icon: '📚' },
+      { level: 4, title: 'Learner', icon: '🎓' },
+      { level: 5, title: 'Scholar', icon: '📜' },
+      { level: 6, title: 'Expert', icon: '🔬' },
+      { level: 7, title: 'Master', icon: '👨‍🏫' },
+      { level: 8, title: 'Grand Master', icon: '🧙' },
+      { level: 9, title: 'Legend', icon: '⭐' },
+      { level: 10, title: 'Mythical', icon: '👑' }
+    ];
+
+    async function loadProfile() {
+      try {
+        const response = await fetch(`${API_URL}/profile/${userId}`);
+        const data = await response.json();
+
+        if (data.success) {
+          renderProfile(data.profile);
+          renderActivity(data.sessionHistory);
+        }
+      } catch (error) {
+        console.error('Failed to load profile:', error);
+      }
+    }
+
+    function renderProfile(profile) {
+      document.getElementById('profileName').textContent = profile.name || 'Student';
+      document.getElementById('profileEmail').textContent = profile.email || 'Not set';
+
+      const levelData = LEVELS.find(l => l.level === profile.level) || LEVELS[0];
+      document.getElementById('levelBadge').innerHTML = `
+        <span>${levelData.icon}</span>
+        <span>Level ${profile.level} - ${levelData.title}</span>
+      `;
+
+      document.getElementById('avatarLarge').textContent = getAvatarForProfile(profile);
+
+      document.getElementById('totalXP').textContent = profile.totalXP;
+      document.getElementById('totalSessions').textContent = profile.totalSessions;
+      document.getElementById('totalHours').textContent = profile.totalHours.toFixed(1);
+      document.getElementById('currentStreak').textContent = profile.streak;
+
+      // Fill form fields
+      document.getElementById('displayName').value = profile.name || '';
+      document.getElementById('email').value = profile.email || '';
+      document.getElementById('notificationsToggle').checked = profile.settings?.notifications !== false;
+      document.getElementById('soundToggle').checked = profile.settings?.soundEnabled !== false;
+    }
+
+    function getAvatarForProfile(profile) {
+      const avatars = ['👤', '😎', '🤓', '🧑‍🎓', '👨‍🎓', '👩‍🎓', '🧑‍🔬', '👨‍🔬'];
+      if (profile.avatar && profile.avatar !== 'default') {
+        const avatarIndex = parseInt(profile.avatar.replace('avatar_', '')) - 1;
+        return avatars[avatarIndex] || '👤';
+      }
+      return '👤';
+    }
+
+    function renderActivity(sessionHistory) {
+      const activityList = document.getElementById('activityList');
+
+      if (!sessionHistory || sessionHistory.length === 0) {
+        activityList.innerHTML = `
+          <div class="empty-state" style="padding: var(--space-8);">
+            <p style="color: var(--gray-600);">No recent activity. Start studying to see your progress!</p>
+          </div>
+        `;
+        return;
+      }
+
+      activityList.innerHTML = sessionHistory.slice(0, 10).reverse().map(session => `
+        <div class="activity-item">
+          <div class="activity-icon">📚</div>
+          <div class="activity-content">
+            <div class="activity-title">${session.subject}</div>
+            <div class="activity-time">${formatTimeAgo(session.completedAt)} • ${session.duration} min</div>
+          </div>
+          <div class="activity-xp">+${session.xp} XP</div>
+        </div>
+      `).join('');
+    }
+
+    function formatTimeAgo(dateString) {
+      const date = new Date(dateString);
+      const now = new Date();
+      const diffMs = now - date;
+      const diffMins = Math.floor(diffMs / 60000);
+      const diffHours = Math.floor(diffMs / 3600000);
+      const diffDays = Math.floor(diffMs / 86400000);
+
+      if (diffMins < 1) return 'Just now';
+      if (diffMins < 60) return `${diffMins}m ago`;
+      if (diffHours < 24) return `${diffHours}h ago`;
+      return `${diffDays}d ago`;
+    }
+
+    // Save settings
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('displayName').value;
+      const email = document.getElementById('email').value;
+      const notifications = document.getElementById('notificationsToggle').checked;
+      const soundEnabled = document.getElementById('soundToggle').checked;
+
+      try {
+        const response = await fetch(`${API_URL}/profile/${userId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            settings: { notifications, soundEnabled }
+          })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          alert('✅ Settings saved successfully!');
+          loadProfile();
+        }
+      } catch (error) {
+        alert('Failed to save settings');
+      }
+    });
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', loadProfile);
+  </script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start AI Study Planner</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 42px;
+        }
+        .status {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .status.checking {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 5px solid #ffc107;
+        }
+        .status.running {
+            background: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+        }
+        .status.notrunning {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+        }
+        .step {
+            background: #f8f9fa;
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .step h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        .code {
+            background: #2d2d2d;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            margin: 10px 5px 10px 0;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn.secondary {
+            background: #6c757d;
+        }
+        .btn.secondary:hover {
+            background: #5a6268;
+        }
+        ul {
+            margin-left: 20px;
+            line-height: 2;
+        }
+        li {
+            margin: 10px 0;
+        }
+        .icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🎓</div>
+        <h1>AI Study Planner</h1>
+        <p style="color: #666; font-size: 18px; margin-bottom: 30px;">Let's get your app running in 3 simple steps!</p>
+
+        <div class="status checking" id="status">
+            <span id="statusText">⏳ Checking if server is running...</span>
+        </div>
+
+        <div id="instructions">
+            <!-- Instructions will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        const statusDiv = document.getElementById('status');
+        const statusText = document.getElementById('statusText');
+        const instructionsDiv = document.getElementById('instructions');
+
+        function showNotRunning() {
+            statusDiv.className = 'status notrunning';
+            statusText.innerHTML = '❌ Server is NOT running. Follow the steps below:';
+            
+            instructionsDiv.innerHTML = `
+                <div class="step">
+                    <h2>📂 Step 1: Find Your Project Folder</h2>
+                    <p>Open File Explorer and navigate to:</p>
+                    <div class="code">C:\\Users\\raman\\OneDrive\\Desktop\\cpp\\ai-study-planner</div>
+                </div>
+
+                <div class="step">
+                    <h2>🚀 Step 2: Start the Server</h2>
+                    <p>In that folder, find and <strong>double-click</strong> this file:</p>
+                    <div class="code">START-HERE.bat</div>
+                    <p style="margin-top: 15px;"><strong>What will happen:</strong></p>
+                    <ul>
+                        <li>A green command window will open</li>
+                        <li>It will check Node.js (if not found, it will tell you to install it)</li>
+                        <li>It will install packages (takes 30 seconds first time)</li>
+                        <li>It will say "Server running on port 5000"</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: #dc3545; font-weight: 600;">⚠️ Keep that window OPEN!</p>
+                </div>
+
+                <div class="step">
+                    <h2>🌐 Step 3: Open the Application</h2>
+                    <p>Once you see "Server running on port 5000", click this button:</p>
+                    <a href="http://localhost:5000" class="btn" target="_blank">🚀 Launch AI Study Planner</a>
+                    <p style="margin-top: 15px;">Or type in browser: <span class="highlight">localhost:5000</span></p>
+                </div>
+
+                <div class="step">
+                    <h2>❓ If START-HERE.bat doesn't work...</h2>
+                    <p><strong>Manual Method (Always Works):</strong></p>
+                    <ol style="line-height: 2;">
+                        <li>Press <span class="highlight">Windows Key + R</span></li>
+                        <li>Type: <span class="highlight">cmd</span> and press Enter</li>
+                        <li>Copy and paste this command:</li>
+                    </ol>
+                    <div class="code">cd C:\\Users\\raman\\OneDrive\\Desktop\\cpp\\ai-study-planner\\backend && npm install && node server.js</div>
+                    <p style="margin-top: 10px;">Press Enter and wait for "Server running on port 5000"</p>
+                </div>
+
+                <div class="step" style="background: #e7f3ff; border-left-color: #0066cc;">
+                    <h2>💡 Still Having Issues?</h2>
+                    <p><strong>Most Common Issue: Node.js Not Installed</strong></p>
+                    <ol style="line-height: 2;">
+                        <li>Go to: <a href="https://nodejs.org" target="_blank" style="color: #0066cc;">https://nodejs.org</a></li>
+                        <li>Download the <strong>LTS</strong> version (green button)</li>
+                        <li>Install it (keep clicking Next)</li>
+                        <li>Restart your computer</li>
+                        <li>Try START-HERE.bat again</li>
+                    </ol>
+                    <button class="btn secondary" onclick="location.reload()">🔄 Refresh & Check Again</button>
+                </div>
+            `;
+        }
+
+        function showRunning() {
+            statusDiv.className = 'status running';
+            statusText.innerHTML = '✅ Server is RUNNING! Click below to open the app:';
+            
+            instructionsDiv.innerHTML = `
+                <div class="step" style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none;">
+                    <div style="font-size: 64px; margin-bottom: 20px;">🎉</div>
+                    <h2 style="color: white; font-size: 32px; margin-bottom: 20px;">Your Server is Running!</h2>
+                    <p style="font-size: 20px; margin-bottom: 30px;">Click the button below to open your AI Study Planner</p>
+                    <a href="http://localhost:5000" class="btn" style="background: white; color: #667eea; font-size: 24px; padding: 20px 40px;">
+                        🚀 Open AI Study Planner
+                    </a>
+                </div>
+
+                <div class="step">
+                    <h2>📚 What You Can Do:</h2>
+                    <ul>
+                        <li>✨ Create personalized 14-day study plans</li>
+                        <li>✅ Complete study sessions and earn XP</li>
+                        <li>🏆 Unlock 16 achievement badges</li>
+                        <li>📊 Track your progress with analytics</li>
+                        <li>🎁 Purchase rewards from the store</li>
+                    </ul>
+                </div>
+
+                <div class="step" style="background: #fff3cd; border-left-color: #ffc107;">
+                    <h2>⚠️ Important:</h2>
+                    <p style="font-size: 16px;">Keep the command window (black or green window) <strong>OPEN</strong> while using the app. Closing it will stop the server.</p>
+                </div>
+            `;
+        }
+
+        // Check if server is running
+        function checkServer() {
+            fetch('http://localhost:5000/api/health')
+                .then(response => {
+                    if (response.ok) {
+                        showRunning();
+                    } else {
+                        showNotRunning();
+                    }
+                })
+                .catch(() => {
+                    showNotRunning();
+                });
+        }
+
+        // Check immediately
+        checkServer();
+
+        // Check every 3 seconds
+        setInterval(checkServer, 3000);
+    </script>
+</body>
+</html>

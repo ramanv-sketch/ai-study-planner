@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rewards - AI Study Planner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .rewards-page {
+      min-height: 100vh;
+      padding: var(--space-12) var(--space-6);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .rewards-container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .rewards-header {
+      text-align: center;
+      margin-bottom: var(--space-12);
+      color: var(--white);
+    }
+
+    .rewards-title {
+      font-size: var(--text-5xl);
+      font-weight: 800;
+      margin-bottom: var(--space-4);
+    }
+
+    .rewards-subtitle {
+      font-size: var(--text-xl);
+      opacity: 0.9;
+    }
+
+    .xp-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-6);
+      margin-bottom: var(--space-12);
+    }
+
+    .xp-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      text-align: center;
+      color: var(--white);
+      transition: var(--transition);
+    }
+
+    .xp-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .xp-card-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-3);
+    }
+
+    .xp-card-value {
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      margin-bottom: var(--space-1);
+    }
+
+    .xp-card-label {
+      font-size: var(--text-sm);
+      opacity: 0.8;
+    }
+
+    .level-progress-section {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8);
+      margin-bottom: var(--space-8);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .level-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+
+    .level-title {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .level-badge {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-5);
+      background: var(--gradient-primary);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      font-weight: 600;
+    }
+
+    .progress-container {
+      margin-bottom: var(--space-6);
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+
+    .progress-bar-bg {
+      height: 16px;
+      background: var(--gray-200);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--gradient-primary);
+      border-radius: var(--radius-full);
+      transition: width 1s ease-out;
+      position: relative;
+    }
+
+    .progress-bar-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      to { transform: translateX(100%); }
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    .level-item {
+      text-align: center;
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .level-item.unlocked {
+      background: var(--gradient-primary);
+      color: var(--white);
+    }
+
+    .level-item.locked {
+      background: var(--gray-100);
+      color: var(--gray-400);
+    }
+
+    .level-item.current {
+      border-color: var(--warning);
+      animation: pulse 2s infinite;
+    }
+
+    .level-item-icon {
+      font-size: 2rem;
+      margin-bottom: var(--space-2);
+    }
+
+    .level-item-title {
+      font-weight: 600;
+      font-size: var(--text-sm);
+    }
+
+    .level-item-xp {
+      font-size: var(--text-xs);
+      opacity: 0.8;
+    }
+
+    .badges-section {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8);
+      margin-bottom: var(--space-8);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .section-title {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .badge-card {
+      text-align: center;
+      padding: var(--space-5);
+      border-radius: var(--radius-lg);
+      transition: var(--transition);
+      border: 2px solid var(--gray-200);
+    }
+
+    .badge-card.unlocked {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-color: #fbbf24;
+      animation: badgeUnlock 0.6s ease-out;
+    }
+
+    .badge-card.locked {
+      background: var(--gray-100);
+      opacity: 0.6;
+      filter: grayscale(1);
+    }
+
+    .badge-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .badge-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-3);
+    }
+
+    .badge-name {
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: var(--space-1);
+    }
+
+    .badge-description {
+      font-size: var(--text-xs);
+      color: var(--gray-600);
+    }
+
+    .badge-xp {
+      display: inline-block;
+      margin-top: var(--space-2);
+      padding: var(--space-1) var(--space-3);
+      background: var(--gradient-primary);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+
+    .store-section {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .store-item {
+      text-align: center;
+      padding: var(--space-5);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--gray-200);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .store-item:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .store-item-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-3);
+    }
+
+    .store-item-name {
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: var(--space-1);
+    }
+
+    .store-item-description {
+      font-size: var(--text-xs);
+      color: var(--gray-600);
+      margin-bottom: var(--space-3);
+    }
+
+    .store-item-cost {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-2) var(--space-4);
+      background: var(--gradient-primary);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: var(--text-sm);
+    }
+
+    .store-item.purchased {
+      border-color: var(--success);
+      background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    }
+
+    .store-item.purchased .store-item-cost {
+      background: var(--success);
+    }
+
+    .back-btn {
+      position: fixed;
+      top: var(--space-6);
+      left: var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-5);
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateX(-5px);
+    }
+
+    @media (max-width: 768px) {
+      .rewards-title {
+        font-size: var(--text-3xl);
+      }
+
+      .level-header {
+        flex-direction: column;
+        gap: var(--space-4);
+      }
+
+      .levels-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#/" class="back-btn">
+    <span>←</span>
+    <span>Back to App</span>
+  </a>
+
+  <div class="rewards-page">
+    <div class="rewards-container">
+      <div class="rewards-header">
+        <h1 class="rewards-title">🏆 Rewards Center</h1>
+        <p class="rewards-subtitle">Track your progress and unlock awesome rewards!</p>
+      </div>
+
+      <div class="xp-showcase" id="xpShowcase">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="level-progress-section">
+        <div class="level-header">
+          <h2 class="level-title">Level Progress</h2>
+          <div class="level-badge" id="levelBadge">
+            <span>🎓</span>
+            <span id="levelTitle">Loading...</span>
+          </div>
+        </div>
+
+        <div class="progress-container">
+          <div class="progress-labels">
+            <span id="currentXP">0 XP</span>
+            <span id="nextLevelXP">100 XP</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="levels-grid" id="levelsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="badges-section">
+        <h2 class="section-title">
+          <span>🎖️</span>
+          Achievement Badges
+        </h2>
+        <div class="badges-grid" id="badgesGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="store-section">
+        <h2 class="section-title">
+          <span>🛒</span>
+          Reward Store
+        </h2>
+        <p style="color: var(--gray-600); margin-bottom: var(--space-6);">
+          Spend your hard-earned XP on exclusive rewards and customizations!
+        </p>
+        <div class="store-grid" id="storeGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+    let userId = localStorage.getItem('asp_userId');
+
+    if (!userId) {
+      userId = `user_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      localStorage.setItem('asp_userId', userId);
+    }
+
+    const LEVELS = [
+      { level: 1, title: 'Novice', xpRequired: 0, icon: '🌱' },
+      { level: 2, title: 'Beginner', xpRequired: 100, icon: '📖' },
+      { level: 3, title: 'Apprentice', xpRequired: 250, icon: '📚' },
+      { level: 4, title: 'Learner', xpRequired: 500, icon: '🎓' },
+      { level: 5, title: 'Scholar', xpRequired: 1000, icon: '📜' },
+      { level: 6, title: 'Expert', xpRequired: 2000, icon: '🔬' },
+      { level: 7, title: 'Master', xpRequired: 4000, icon: '👨‍🏫' },
+      { level: 8, title: 'Grand Master', xpRequired: 8000, icon: '🧙' },
+      { level: 9, title: 'Legend', xpRequired: 15000, icon: '⭐' },
+      { level: 10, title: 'Mythical', xpRequired: 30000, icon: '👑' }
+    ];
+
+    const BADGES = {
+      'streak_3': { name: 'Getting Warm', description: '3-day study streak', icon: '🔥', xp: 50 },
+      'streak_7': { name: 'Week Warrior', description: '7-day study streak', icon: '⚡', xp: 150 },
+      'streak_14': { name: 'Fortnight Fighter', description: '14-day study streak', icon: '💪', xp: 350 },
+      'streak_30': { name: 'Monthly Master', description: '30-day study streak', icon: '👑', xp: 1000 },
+      'sessions_10': { name: 'Dedicated Student', description: 'Complete 10 sessions', icon: '📚', xp: 100 },
+      'sessions_50': { name: 'Study Champion', description: 'Complete 50 sessions', icon: '🏆', xp: 500 },
+      'sessions_100': { name: 'Learning Legend', description: 'Complete 100 sessions', icon: '🌟', xp: 1500 },
+      'early_bird': { name: 'Early Bird', description: 'Study before 7 AM', icon: '🌅', xp: 75 },
+      'night_owl': { name: 'Night Owl', description: 'Study after 10 PM', icon: '🦉', xp: 75 },
+      'marathon': { name: 'Marathon Session', description: 'Study for 4+ hours in a day', icon: '🏃', xp: 200 },
+      'multi_subject': { name: 'Polymath', description: 'Study 5+ different subjects', icon: '🧠', xp: 250 },
+      'perfect_day': { name: 'Perfect Day', description: 'Complete all scheduled sessions in a day', icon: '✨', xp: 150 },
+      'goal_crusher': { name: 'Goal Crusher', description: 'Reach 100% productivity score', icon: '🎯', xp: 200 },
+      'first_plan': { name: 'New Journey', description: 'Create your first study plan', icon: '🚀', xp: 50 }
+    };
+
+    const REWARD_STORE = [
+      { id: 'theme_dark', name: 'Dark Theme', description: 'Unlock dark mode', icon: '🌙', cost: 500 },
+      { id: 'avatar_1', name: 'Cool Avatar #1', description: 'Stylish profile picture', icon: '😎', cost: 300 },
+      { id: 'avatar_2', name: 'Cool Avatar #2', description: 'Another stylish pic', icon: '🤓', cost: 300 },
+      { id: 'avatar_3', name: 'Cool Avatar #3', description: 'Yet another pic', icon: '🧑‍🎓', cost: 300 },
+      { id: 'badge_frame', name: 'Golden Frame', description: 'Special badge frame', icon: '🖼️', cost: 750 },
+      { id: 'confetti', name: 'Confetti Effect', description: 'Extra celebration', icon: '🎉', cost: 400 }
+    ];
+
+    async function loadRewards() {
+      try {
+        const response = await fetch(`${API_URL}/profile/${userId}`);
+        const data = await response.json();
+
+        if (data.success) {
+          renderXPShowcase(data.profile);
+          renderLevelProgress(data.profile);
+          renderBadges(data.unlockedBadges);
+          renderStore(data.profile, data.rewardStore);
+        }
+      } catch (error) {
+        console.error('Failed to load rewards:', error);
+      }
+    }
+
+    function renderXPShowcase(profile) {
+      const showcase = document.getElementById('xpShowcase');
+      showcase.innerHTML = `
+        <div class="xp-card">
+          <div class="xp-card-icon">⚡</div>
+          <div class="xp-card-value">${profile.totalXP}</div>
+          <div class="xp-card-label">Total XP</div>
+        </div>
+        <div class="xp-card">
+          <div class="xp-card-icon">🎯</div>
+          <div class="xp-card-value">${profile.level}</div>
+          <div class="xp-card-label">Current Level</div>
+        </div>
+        <div class="xp-card">
+          <div class="xp-card-icon">🔥</div>
+          <div class="xp-card-value">${profile.streak}</div>
+          <div class="xp-card-label">Day Streak</div>
+        </div>
+        <div class="xp-card">
+          <div class="xp-card-icon">📚</div>
+          <div class="xp-card-value">${profile.totalSessions}</div>
+          <div class="xp-card-label">Sessions Done</div>
+        </div>
+      `;
+    }
+
+    function renderLevelProgress(profile) {
+      const levelData = LEVELS.find(l => l.level === profile.level) || LEVELS[0];
+      const nextLevel = LEVELS.find(l => l.level === profile.level + 1);
+
+      document.getElementById('levelTitle').textContent = `${levelData.icon} ${levelData.title}`;
+
+      if (nextLevel) {
+        const prevLevelXP = levelData.xpRequired;
+        const progress = ((profile.totalXP - prevLevelXP) / (nextLevel.xpRequired - prevLevelXP)) * 100;
+
+        document.getElementById('currentXP').textContent = `${profile.totalXP} XP`;
+        document.getElementById('nextLevelXP').textContent = `${nextLevel.xpRequired} XP`;
+
+        setTimeout(() => {
+          document.getElementById('progressBar').style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        }, 100);
+      } else {
+        document.getElementById('currentXP').textContent = 'MAX LEVEL';
+        document.getElementById('nextLevelXP').textContent = '👑';
+        document.getElementById('progressBar').style.width = '100%';
+      }
+
+      // Render levels grid
+      const levelsGrid = document.getElementById('levelsGrid');
+      levelsGrid.innerHTML = LEVELS.map(l => `
+        <div class="level-item ${profile.level >= l.level ? 'unlocked' : 'locked'} ${profile.level === l.level ? 'current' : ''}">
+          <div class="level-item-icon">${l.icon}</div>
+          <div class="level-item-title">${l.title}</div>
+          <div class="level-item-xp">${l.xpRequired} XP</div>
+        </div>
+      `).join('');
+    }
+
+    function renderBadges(unlockedBadges) {
+      const badgesGrid = document.getElementById('badgesGrid');
+      const unlockedIds = unlockedBadges.map(b => b.id);
+
+      badgesGrid.innerHTML = Object.values(BADGES).map(badge => {
+        const isUnlocked = unlockedIds.includes(badge.id);
+        return `
+          <div class="badge-card ${isUnlocked ? 'unlocked' : 'locked'}">
+            <div class="badge-icon">${isUnlocked ? badge.icon : '🔒'}</div>
+            <div class="badge-name">${badge.name}</div>
+            <div class="badge-description">${badge.description}</div>
+            ${isUnlocked ? `<div class="badge-xp">+${badge.xp} XP</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStore(profile, store) {
+      const storeGrid = document.getElementById('storeGrid');
+      const purchasedIds = profile.purchasedItems || [];
+
+      storeGrid.innerHTML = (store || REWARD_STORE).map(item => {
+        const isPurchased = purchasedIds.includes(item.id);
+        const canAfford = profile.totalXP >= item.cost;
+
+        return `
+          <div class="store-item ${isPurchased ? 'purchased' : ''}">
+            <div class="store-item-icon">${item.icon}</div>
+            <div class="store-item-name">${item.name}</div>
+            <div class="store-item-description">${item.description}</div>
+            <div class="store-item-cost">
+              ${isPurchased ? '✓ Owned' : `⚡ ${item.cost} XP`}
+            </div>
+            ${!isPurchased ? `
+              <button class="btn btn-primary" style="margin-top: var(--space-3); width: 100%;"
+                      onclick="purchaseItem('${item.id}', ${item.cost})"
+                      ${!canAfford ? 'disabled' : ''}>
+                ${canAfford ? 'Purchase' : 'Need More XP'}
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function purchaseItem(itemId, cost) {
+      if (!confirm(`Purchase this item for ${cost} XP?`)) return;
+
+      try {
+        const response = await fetch(`${API_URL}/profile/${userId}/purchase`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ itemId })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          alert(`🎉 Successfully purchased ${data.item.name}!`);
+          loadRewards();
+        } else {
+          alert(data.error || 'Purchase failed');
+        }
+      } catch (error) {
+        alert('Failed to purchase item');
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', loadRewards);
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Study Planner - Quick Start</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 { color: #667eea; margin-bottom: 10px; font-size: 36px; }
+    .subtitle { color: #666; margin-bottom: 30px; font-size: 18px; }
+    .step {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border-left: 4px solid #667eea;
+    }
+    .step h3 { color: #667eea; margin-bottom: 10px; font-size: 18px; }
+    .step p { color: #555; line-height: 1.6; }
+    code {
+      background: #e9ecef;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #d63384;
+      font-size: 14px;
+    }
+    .btn {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    .success { color: #10b981; font-weight: 600; }
+    ul { margin-left: 20px; margin-top: 10px; }
+    li { margin-bottom: 8px; color: #555; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎓 AI Study Planner</h1>
+    <p class="subtitle">Your intelligent study companion is ready!</p>
+    
+    <div class="step">
+      <h3>📋 Step 1: Start the Server</h3>
+      <p><strong>Option A (Easy):</strong> Double-click <code>start-server.bat</code></p>
+      <p style="margin-top: 10px;"><strong>Option B (Manual):</strong></p>
+      <code>cd backend && npm install && node server.js</code>
+    </div>
+
+    <div class="step">
+      <h3>🌐 Step 2: Open the Application</h3>
+      <p>Once the server starts, open your browser to:</p>
+      <a href="http://localhost:5000" class="btn" target="_blank">
+        Launch AI Study Planner →
+      </a>
+    </div>
+
+    <div class="step">
+      <h3>✨ What You'll Get</h3>
+      <ul>
+        <li><span class="success">✓</span> Personalized 14-day study schedules</li>
+        <li><span class="success">✓</span> Gamification with XP, levels, and badges</li>
+        <li><span class="success">✓</span> Session tracking with real-time rewards</li>
+        <li><span class="success">✓</span> Progress analytics and insights</li>
+        <li><span class="success">✓</span> Auto-save data persistence</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h3>📚 Need Help?</h3>
+      <p>Check <code>SETUP_AND_TESTING.md</code> for detailed testing guide and troubleshooting.</p>
+    </div>
+  </div>
+</body>
+</html>
